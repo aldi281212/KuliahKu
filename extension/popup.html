@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KuliahKu Scalsa Bridge</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="wrap popup-wrap">
+      <h1>KuliahKu</h1>
+      <div class="subtitle">Jembatan kalender Scalsa lokal</div>
+
+      <div id="statusBadge" class="badge badge-neutral">Memuat status...</div>
+      <div id="statusMessage" class="message"></div>
+      <div id="syncDiagnostics" class="status-line" hidden></div>
+
+      <div class="card">
+        <div class="meta">
+          <div class="meta-row">
+            <span class="meta-label">Status terakhir</span>
+            <span id="lastStatus" class="meta-value">-</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Waktu sinkron terakhir</span>
+            <span id="lastSyncTime" class="meta-value">Belum pernah</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Interval berkala</span>
+            <span id="intervalText" class="meta-value">30 menit</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Konfigurasi</span>
+            <span id="configState" class="meta-value">-</span>
+          </div>
+        </div>
+
+        <div id="verificationHelp" class="notice" hidden>
+          <strong>Bila Scalsa meminta verifikasi:</strong>
+          <ol class="steps">
+            <li>
+              Ekstensi mengambil kalender dari tab Scalsa biasa. Bila belum ada tab Scalsa, ekstensi
+              dapat membuka tab Scalsa tidak aktif dan menutupnya setelah berhasil.
+            </li>
+            <li>
+              Bila verifikasi diperlukan, tab Scalsa akan ditampilkan. Selesaikan verifikasi di tab
+              tersebut bila muncul.
+            </li>
+            <li>Kembali ke sini lalu tekan <strong>Sinkronkan sekarang</strong> lagi.</li>
+          </ol>
+        </div>
+
+        <div class="btn-row">
+          <button id="syncButton" type="button" class="primary">Sinkronkan sekarang</button>
+          <button id="optionsButton" type="button">Buka Pengaturan</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

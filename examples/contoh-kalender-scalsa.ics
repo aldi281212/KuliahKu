@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Scalsa Contoh//KuliahKu Tahap 1//ID
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kalender Contoh Scalsa
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:scalsa-contoh-evt-001@example.invalid
+DTSTAMP:20261224T170000Z
+DTSTART:20261227T165900Z
+DTEND:20261227T165900Z
+SUMMARY:Laporan Praktikum Graph BFS & DFS is due
+CATEGORIES:Struktur Data & Algoritma
+DESCRIPTION:Unggah laporan PDF beserta kode sumber pengujian traversal graf.
+END:VEVENT
+BEGIN:VEVENT
+UID:scalsa-contoh-evt-002@example.invalid
+DTSTAMP:20261224T170000Z
+DTSTART:20261229T100000Z
+DTEND:20261229T100000Z
+SUMMARY:Kuis Teori Transaksi & Indexing is due
+CATEGORIES:Basis Data Lanjut
+DESCRIPTION:Evaluasi materi ACID\, serializability\, dan B+ Tree.
+END:VEVENT
+BEGIN:VEVENT
+UID:scalsa-contoh-evt-003@example.invalid
+DTSTAMP:20261224T170000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T150000Z
+SUMMARY:Presentasi Arsitektur Microservices is due
+CATEGORIES:Rekayasa Perangkat Lunak
+DESCRIPTION:Siapkan slide ringkas maksimal 10 halaman.
+END:VEVENT
+BEGIN:VEVENT
+UID:scalsa-contoh-att-004@example.invalid
+DTSTAMP:20261224T170000Z
+DTSTART:20261228T010000Z
+DTEND:20261228T024000Z
+SUMMARY:Daftar Hadir Pertemuan 14
+CATEGORIES:Jaringan Komputer
+DESCRIPTION:Presensi perkuliahan rutin di kelas.
+END:VEVENT
+BEGIN:VEVENT
+UID:scalsa-contoh-att-005@example.invalid
+DTSTAMP:20261224T170000Z
+DTSTART:20261230T030000Z
+DTEND:20261230T044000Z
+SUMMARY:Attendance Week 12 Lab
+CATEGORIES:Sistem Operasi
+DESCRIPTION:Kehadiran praktikum minggu ke-12.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vscode/
+.env
+.env.*
+!.env.example
+*.ics
+!examples/*.ics
+.kuliahku-local/
+*.local.json
+data/

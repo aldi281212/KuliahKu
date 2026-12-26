@@ -1,0 +1,270 @@
+import { LOCAL_STATUS, PRIORITY, SOURCES, SUBMISSION_STATUS } from './types.js';
+
+function addHours(base, hours) {
+  return new Date(base.getTime() + hours * 60 * 60 * 1000).toISOString();
+}
+
+function addDays(base, days, wibHour = 23, wibMinute = 59) {
+  const wibDate = new Date(base.getTime() + 7 * 60 * 60 * 1000);
+  const target = new Date(
+    Date.UTC(
+      wibDate.getUTCFullYear(),
+      wibDate.getUTCMonth(),
+      wibDate.getUTCDate() + days,
+      wibHour - 7,
+      wibMinute,
+      0
+    )
+  );
+  return target.toISOString();
+}
+
+export const DEFAULT_ACTIVE_TERM = '2026/2027 Ganjil';
+export const SAMPLE_ARCHIVED_TERM = '2025/2026 Genap';
+
+/**
+ * Raw sample payload so sample sync runs through the exact same normalization
+ * pipeline as calendar data.
+ *
+ * ZERO real credentials, URLs, NIM, or personal data.
+ */
+export function buildSampleRawAssignments(now = new Date()) {
+  return [
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-101',
+      courseId: 'crs-strudat',
+      courseName: 'Struktur Data & Algoritma',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Implementasi Balanced Binary Tree (AVL)',
+      description:
+        'Buat implementasi insert, delete, dan rotasi AVL Tree beserta analisis kompleksitas waktu dalam laporan PDF singkat.',
+      openAt: addDays(now, -5, 8, 0),
+      dueAt: addHours(now, 5),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.NOT_SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.IN_PROGRESS,
+      priority: PRIORITY.HIGH,
+      notes: 'Tinggal uji kasus double rotation RL dan LR.',
+      checklist: [
+        { id: 'c1', text: 'Implementasi single rotation LL & RR', done: true },
+        { id: 'c2', text: 'Implementasi double rotation LR & RL', done: false },
+        { id: 'c3', text: 'Tulis analisis Big-O dan ekspor PDF', done: false },
+      ],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-102',
+      courseId: 'crs-basdat',
+      courseName: 'Basis Data Lanjut',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Normalisasi Skema Akademik & ERD 3NF',
+      description:
+        'Transformasikan tabel denormalisasi ke bentuk 1NF, 2NF, dan 3NF lengkap dengan diagram relasi entitas dan penjelasan ketergantungan fungsional.',
+      openAt: addDays(now, -7, 9, 0),
+      dueAt: addHours(now, 14),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.NOT_SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.DONE,
+      priority: PRIORITY.HIGH,
+      notes: 'PDF sudah selesai di laptop, tinggal unggah ke Scalsa sebelum malam ini.',
+      checklist: [
+        { id: 'c4', text: 'Identifikasi functional dependency', done: true },
+        { id: 'c5', text: 'Rapikan diagram ERD di draw.io', done: true },
+        { id: 'c6', text: 'Unggah file final ke Scalsa', done: false },
+      ],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-103',
+      courseId: 'crs-rpl',
+      courseName: 'Rekayasa Perangkat Lunak',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Dokumen SRS Modul Inventaris Lab',
+      description:
+        'Susun kebutuhan fungsional, non-fungsional, use case diagram, dan acceptance criteria untuk studi kasus peminjaman alat lab.',
+      openAt: addDays(now, -10, 7, 30),
+      dueAt: addHours(now, -18),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.LATE,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.IN_PROGRESS,
+      priority: PRIORITY.HIGH,
+      notes: 'Perlu segera koordinasi kelompok untuk finalisasi tabel prioritas fitur.',
+      checklist: [
+        { id: 'c7', text: 'Lengkapi daftar kebutuhan non-fungsional', done: true },
+        { id: 'c8', text: 'Revisi use case actor admin lab', done: false },
+      ],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-104',
+      courseId: 'crs-jarkom',
+      courseName: 'Jaringan Komputer',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Praktikum Subnetting VLSM & Routing Statis',
+      description:
+        'Rancang skema pengalamatan IP menggunakan VLSM untuk 4 divisi dan lampirkan hasil uji konektivitas (ping & traceroute).',
+      openAt: addDays(now, -3, 10, 0),
+      dueAt: addDays(now, 3, 23, 59),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.DRAFT,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.IN_PROGRESS,
+      priority: PRIORITY.MEDIUM,
+      notes: 'File draft sudah tersimpan di Scalsa, belum klik Submit final.',
+      checklist: [
+        { id: 'c9', text: 'Hitung blok subnet tiap divisi', done: true },
+        { id: 'c10', text: 'Verifikasi tabel routing R1-R3', done: false },
+      ],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-105',
+      courseId: 'crs-so',
+      courseName: 'Sistem Operasi',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Simulasi Penjadwalan CPU (Round Robin)',
+      description:
+        'Implementasikan simulasi Round Robin dengan quantum bervariasi dan bandingkan average waiting time serta turnaround time.',
+      openAt: addDays(now, -2, 8, 0),
+      dueAt: addDays(now, 5, 22, 0),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.NOT_SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.NOT_STARTED,
+      priority: PRIORITY.MEDIUM,
+      notes: '',
+      checklist: [],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-106',
+      courseId: 'crs-pemweb',
+      courseName: 'Pemrograman Web',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Mini Project Antarmuka Responsif',
+      description:
+        'Bangun halaman katalog responsif dengan aksesibilitas keyboard yang baik tanpa bergantung pada framework berat.',
+      openAt: addDays(now, -12, 8, 0),
+      dueAt: addDays(now, 2, 17, 0),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.DONE,
+      priority: PRIORITY.LOW,
+      notes: 'Sudah terkirim sebelum deadline.',
+      checklist: [
+        { id: 'c11', text: 'Uji lebar layar 390px', done: true },
+        { id: 'c12', text: 'Unggah tautan repositori & laporan', done: true },
+      ],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-107',
+      courseId: 'crs-matdis',
+      courseName: 'Matematika Diskrit',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Latihan Pembuktian Induksi & Teori Graf',
+      description:
+        'Kerjakan soal 1–6 mengenai induksi matematika kuat dan penentuan lintasan Euler pada graf terhubung.',
+      openAt: addDays(now, -16, 8, 0),
+      dueAt: addDays(now, -6, 23, 59),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.GRADED,
+      grade: '92 / 100',
+      feedback: 'Langkah induksi sudah runtut dan jelas. Periksa kembali penulisan kasus dasar pada nomor 5.',
+      localStatus: LOCAL_STATUS.DONE,
+      priority: PRIORITY.LOW,
+      notes: '',
+      checklist: [],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-assign-108',
+      courseId: 'crs-kcb',
+      courseName: 'Kecerdasan Buatan',
+      academicTerm: DEFAULT_ACTIVE_TERM,
+      archived: false,
+      isSample: true,
+      title: 'Eksperimen Heuristik Algoritma A*',
+      description:
+        'Bandingkan jumlah simpul yang diekspansi menggunakan heuristik Manhattan dan Euclidean pada peta grid 20×20.',
+      openAt: addDays(now, -1, 13, 0),
+      dueAt: addDays(now, 11, 23, 59),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.NOT_SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.NOT_STARTED,
+      priority: PRIORITY.MEDIUM,
+      notes: '',
+      checklist: [],
+    },
+    // Archived previous semester example for history filtering
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-archive-201',
+      courseId: 'crs-alpro',
+      courseName: 'Algoritma & Pemrograman',
+      academicTerm: SAMPLE_ARCHIVED_TERM,
+      archived: true,
+      isSample: true,
+      title: 'Proyek Akhir Aplikasi Kasir CLI',
+      description: 'Program manajemen transaksi sederhana berbasis file JSON dengan validasi input.',
+      openAt: addDays(now, -160, 8, 0),
+      dueAt: addDays(now, -145, 23, 59),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.GRADED,
+      grade: '88 / 100',
+      feedback: 'Struktur fungsi bersih dan penanganan error sudah baik.',
+      localStatus: LOCAL_STATUS.DONE,
+      priority: PRIORITY.HIGH,
+      notes: 'Tersimpan sebagai riwayat semester lalu.',
+      checklist: [],
+    },
+    {
+      source: SOURCES.SCALSA,
+      externalId: 'sample-archive-202',
+      courseId: 'crs-arkom',
+      courseName: 'Arsitektur Komputer',
+      academicTerm: SAMPLE_ARCHIVED_TERM,
+      archived: true,
+      isSample: true,
+      title: 'Analisis Pipeline Instruksi MIPS',
+      description: 'Identifikasi data hazard dan control hazard pada cuplikan assembly.',
+      openAt: addDays(now, -175, 8, 0),
+      dueAt: addDays(now, -162, 23, 59),
+      url: null,
+      submissionStatus: SUBMISSION_STATUS.SUBMITTED,
+      grade: null,
+      feedback: null,
+      localStatus: LOCAL_STATUS.DONE,
+      priority: PRIORITY.MEDIUM,
+      notes: '',
+      checklist: [],
+    },
+  ];
+}
